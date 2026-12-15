@@ -1,7 +1,8 @@
 // Student accounts (FR-1, FR-4): add, reset password, deactivate, and
-// delete (with type-the-name confirmation).
+// delete (with type-the-name confirmation). Also downloads a student's
+// writing as a PDF, with or without feedback.
 import { useState, type FormEvent } from "react";
-import { api } from "../api";
+import { api, download } from "../api";
 import type { Student } from "../types";
 
 export default function StudentsPanel({ students, onChange }: { students: Student[]; onChange: () => void }) {
@@ -36,6 +37,15 @@ export default function StudentsPanel({ students, onChange }: { students: Studen
     if (newPassword) run(() => api(`/students/${s.student_id}/reset-password`, "POST", { password: newPassword }), `Password reset for ${s.username}.`);
   }
 
+  async function downloadWriting(s: Student, feedback: boolean) {
+    setMessage("");
+    try {
+      await download(`/students/${s.student_id}/writing.pdf?feedback=${feedback}`);
+    } catch (err) {
+      setMessage((err as Error).message);
+    }
+  }
+
   function deactivate(s: Student) {
     if (window.confirm(`Deactivate ${s.username}? They won't be able to sign in.`)) {
       run(() => api(`/students/${s.student_id}/deactivate`, "POST"), `${s.username} deactivated.`);
@@ -60,6 +70,8 @@ export default function StudentsPanel({ students, onChange }: { students: Studen
               <td>{s.username}</td>
               <td>{s.active ? "Active" : "Deactivated"}</td>
               <td className="actions">
+                <button onClick={() => downloadWriting(s, false)}>Writing PDF</button>
+                <button onClick={() => downloadWriting(s, true)}>Writing + feedback PDF</button>
                 {s.active && <button onClick={() => resetPassword(s)}>Reset password</button>}
                 {s.active && <button onClick={() => deactivate(s)}>Deactivate</button>}
                 <button onClick={() => { setDeleting(s); setTyped(""); setMessage(""); }}>Delete…</button>

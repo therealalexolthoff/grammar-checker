@@ -7,3 +7,5 @@ firebase-admin>=6.5
 google-cloud-firestore>=2.19
 # Already installed as part of firebase-admin; listed because photos.py uses it directly.
 google-cloud-storage>=2.18
+# The teacher's PDF download of a student's writing (writing_pdf.py).
+fpdf2>=2.8

@@ -19,6 +19,7 @@ from .overview import router as overview_router
 from .review import router as review_router
 from .students import router as students_router
 from .writing import router as writing_router
+from .writing_pdf import router as writing_pdf_router
 
 app = FastAPI(title="ESL Tool API")
 catch_unexpected_errors(app)  # no tracebacks in the logs: they can quote student text
@@ -26,6 +27,7 @@ app.include_router(students_router)
 app.include_router(exercises_router)
 app.include_router(review_router)
 app.include_router(writing_router)
+app.include_router(writing_pdf_router)
 app.include_router(lessons_router)
 app.include_router(overview_router)
 

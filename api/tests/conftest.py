@@ -16,6 +16,7 @@ def fake_db(monkeypatch):
     monkeypatch.setattr("api.app.context.get_db", lambda: db)
     monkeypatch.setattr("api.app.lessons.get_db", lambda: db)
     monkeypatch.setattr("api.app.overview.get_db", lambda: db)
+    monkeypatch.setattr("api.app.writing_pdf.get_db", lambda: db)
     return db
 
 
